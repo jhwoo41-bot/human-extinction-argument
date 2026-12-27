@@ -1,0 +1,67 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인류의 끝은 인류 때문일까</title><style>
+:root{--bg:#f4f1ea;--ink:#1d1b18;--mut:#665f55;--line:#cfc7b9;--hum:#a8321f;--nat:#8d9a94}
+@media(prefers-color-scheme:dark){:root{--bg:#171614;--ink:#eee9df;--mut:#a79f92;--line:#3b3731;--hum:#e0654e;--nat:#5f6d67}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:760px;margin:auto;padding:56px 22px 80px}h1{font-size:clamp(32px,6vw,52px);line-height:1.2;margin:0 0 16px}
+h2{font-size:23px;margin:52px 0 10px}p{margin:0 0 14px}.mut{color:var(--mut);font-size:15px}
+.big{font-size:clamp(56px,13vw,104px);font-weight:800;line-height:1;color:var(--hum);font-variant-numeric:tabular-nums;margin:26px 0 8px}
+.bar{display:flex;height:22px;background:var(--nat);margin:14px 0 6px}.bar i{background:var(--hum);border-right:2px solid var(--bg)}
+.key{display:flex;justify-content:space-between;font-size:15px}label{display:block;margin:20px 0 4px;font-weight:700}
+output{float:right;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--hum);height:32px}
+.p{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}button{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}ol{padding-left:22px}li{margin-bottom:10px}
+.v{border-top:2px solid var(--ink);padding-top:16px;margin-top:16px}a{color:inherit}</style></head><body><main>
+<h1>인류의 끝은<br>인류 때문일까</h1>
+<p>자연이 인류를 끝낼 확률에는 과거 기록으로 구한 상한이 있다. 인류가 스스로 만든 위험에는 그런 상한이 없다. 두 위험을 경주시켜 어느 쪽이 먼저 도착하는지 계산한다.</p>
+<div class="big" id="share"></div>
+<p>지금의 위험 수준이 그대로 이어질 때, 인류를 끝내는 원인이 <b>인류 자신</b>일 확률</p>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div><div class="key"><span>인류가 만든 원인</span><span>자연 원인</span></div>
+
+<h2>숫자를 직접 바꿔 보기</h2>
+<div class="p" id="presets"></div>
+<label for="t">2100년까지 멸종할 확률 <output id="to"></output></label><input id="t" type="range" min="0.6" max="20" step="0.1">
+<label for="n">자연 멸종 확률의 상한 (1년에) <output id="no"></output></label><input id="n" type="range" min="14000" max="200000" step="1000">
+<label for="d">위험한 시대가 이어지는 기간 <output id="do"></output></label><input id="d" type="range" min="2" max="6" step="0.01">
+<div class="v"><p id="verdict"></p></div>
+
+<h2>논증</h2><ol>
+<li>호모 사피엔스는 약 20만 년을 버텼다. 여기서 자연 멸종 확률은 1년에 14,000분의 1보다 낮은 것이 거의 확실하고, 87,000분의 1보다 낮을 가능성이 높다는 결과가 나온다.</li>
+<li>핵무기, 인공 병원체, 인공지능은 그 20만 년에 거의 없던 위험이다. 오래 버텼다는 기록이 안전을 보증하지 못한다.</li>
+<li>2022년 예측 대회에서 2100년까지의 멸종 확률을 전문가는 6%, 예측 고수는 1%로 보았다. 자연 위험을 빼면 나머지는 인류의 몫이다.</li>
+<li>따라서 이 위험이 줄지 않는다면, 인류를 끝내는 것은 자연보다 인류일 가능성이 높다.</li></ol>
+
+<h2>이 논증이 무너지는 곳</h2><ol>
+<li><b>수학적 증명이 아니다.</b> 멸종 확률은 측정값이 아니라 사람들의 추정이다. 추정이 틀리면 결론도 바뀐다.</li>
+<li><b>가장 불리한 숫자에서는 뒤집힌다.</b> 예측 고수의 1%와 자연 상한 14,000분의 1을 함께 쓰면 인류 몫은 약 45%다.</li>
+<li><b>위험한 시대가 짧으면 틀린다.</b> 인류가 위험을 다스리면 먼 미래의 마지막 원인은 자연이 된다.</li></ol>
+<p>세 번째가 이 논증의 핵심이다. 결론은 정해진 운명이 아니라 조건문이다. <b>인류가 자기 위험을 줄이지 못한다면, 끝은 인류 때문일 가능성이 높다.</b></p>
+
+<h2>계산과 출처</h2>
+<p class="mut">두 원인이 해마다 일정한 비율로 서로 독립해 일어난다고 가정했다. 인류 몫 = h ÷ (h + n), h는 전체 비율에서 자연 비율 n을 뺀 값이다. 2100년까지는 2022년부터 78년으로 계산했다. 위험한 시대가 끝나면 인류가 만든 위험은 0이 된다고 단순화했다.</p>
+<p class="mut">자연 멸종 상한: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6667434">Snyder-Beattie, Ord, Bonsall (2019)</a><br>멸종 확률 추정: <a href="https://80000hours.org/podcast/episodes/ezra-karger-forecasting-existential-risks/">2022년 예측 대회, Ezra Karger 인터뷰</a><br>AI(Claude)로 작성했으며 출처는 검색 요약으로 확인했다.</p>
+</main><script>
+// Competing hazards: human-caused rate h, natural rate n (per year).
+(function (g) {
+  const rate = (p, years) => -Math.log(1 - p) / years;
+  function calc({ total, years, natural, danger }) {
+    const all = rate(total, years), n = 1 / natural, h = Math.max(0, all - n);
+    const share = h / (h + n);
+    const ultimate = share * (1 - Math.exp(-(h + n) * danger));
+    // danger period needed for a >50% chance that humans end humanity
+    const half = share > 0.5 ? -Math.log(1 - 0.5 / share) / (h + n) : Infinity;
+    return { h, n, share, ultimate, half };
+  }
+  g.calc = calc;
+  if (typeof module !== 'undefined') module.exports = calc;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+const $=i=>document.getElementById(i),P=[['전문가 추정',6,87000],['예측 고수 추정',1,87000],['가장 불리한 조합',1,14000]];
+const num=x=>Math.round(x).toLocaleString('ko-KR');
+P.forEach(([l,t,n])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{$('t').value=t;$('n').value=n;draw()};$('presets').append(b)});
+function draw(){const t=+$('t').value,n=+$('n').value,d=10**+$('d').value,r=calc({total:t/100,years:78,natural:n,danger:d}),s=r.share*100;
+$('share').textContent=s.toFixed(0)+'%';$('bar').style.width=s+'%';$('to').textContent=t+'%';$('no').textContent=num(n)+'분의 1';$('do').textContent=num(d)+'년';
+[...$('presets').children].forEach((b,i)=>b.setAttribute('aria-pressed',P[i][1]===t&&P[i][2]===n));
+$('verdict').innerHTML=`위험한 시대가 <b>${num(d)}년</b> 이어지면 그 안에 인류가 스스로 끝날 확률은 <b>${(r.ultimate*100).toFixed(1)}%</b>다. `+(isFinite(r.half)?`절반을 넘으려면 약 <b>${num(r.half)}년</b> 동안 위험이 줄지 않아야 한다.`:'이 숫자로는 아무리 길어져도 절반을 넘지 않는다. 논증이 성립하지 않는 경우다.')}
+$('t').value=6;$('n').value=87000;$('d').value=3;['t','n','d'].forEach(i=>$(i).oninput=draw);draw();
+</script></body></html>
